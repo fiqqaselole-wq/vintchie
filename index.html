@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VINTCHIE WEB</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background-color: hwb(180 1% 34%);
+            color: rgba(255, 255, 255, 0.767);
+            font-family: 'Orbitron', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* --- ANIMASI MASUK --- */
+        .main { 
+            position: relative; z-index: 10; text-align: center; width: 90%; max-width: 400px;
+            animation: slideIn 1.5s ease-out forwards;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PARTIKEL GLOW --- */
+        #particle-container {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 1; pointer-events: none;
+        }
+        .particle {
+            position: absolute; border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 0 15px #ff0000, 0 0 30px #ff0000;
+            opacity: 0.6;
+            animation: move linear infinite;
+        }
+        @keyframes move {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-100px); }
+        }
+
+        h1 { font-size: 2.5rem; text-shadow: 0 0 20px #ffffff; margin-bottom: 5px; }
+        .creator { color: #ffffff; font-size: 0.8rem; margin-bottom: 30px; letter-spacing: 2px; }
+        .section-title { margin-bottom: 20px; font-size: 0.9rem; color: #aaa; }
+
+        /* --- TOMBOL --- */
+        .btn {
+            display: flex; align-items: center; justify-content: center;
+            width: 100%; padding: 15px; margin-bottom: 15px;
+            background: transparent; border: 2px solid #ffffff;
+            color: rgb(255, 255, 255); text-decoration: none;
+            font-weight: bold; text-transform: uppercase;
+            transition: 0.4s; box-shadow: 0 0 10px rgba(255,0,0,0.2);
+        }
+        .btn:hover { background: #00272e; box-shadow: 0 0 20px #00a3c0; }
+        .btn i { margin-right: 12px; font-size: 1.2rem; }
+    </style>
+</head>
+<body>
+
+    <div id="particle-container"></div>
+
+    <div class="main">
+        <div class="logo-container">
+            <img src="logo.png" alt="Logo" width="400">
+        </div>
+        <h1> VINTCHIE </h1>
+        <p class="creator"> VINTCHIE </p>
+        
+        <div class="section-title">LINK :</div>
+
+        <a href="https://sociabuzz.com/vintchie/tribe" class="btn"><i class="fas fa-wallet"></i> LINK DONATE </a>
+        <a href="http://tiktok.com/@vintchiee" class="btn"><i class="fab fa-tiktok"></i> LINK TIKTOK </a>
+        
+        <p class="creator">  </p>
+    </div>
+
+    <script>
+        const container = document.getElementById('particle-container');
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.className = 'particle';
+            const size = Math.random() * 8 + 4 + 'px';
+            p.style.width = p.style.height = size;
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = Math.random() * 5 + 5 + 's';
+            p.style.animationDelay = Math.random() * 5 + 's';
+            container.appendChild(p);
+        }
+    </script>
+</body>
+</html>
