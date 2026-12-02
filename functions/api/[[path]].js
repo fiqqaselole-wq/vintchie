@@ -240,7 +240,7 @@ export async function onRequest(context) {
       const token = body.token;
       if (!token) return json({ success: false, message: 'Token Turnstile kosong.' }, 400);
 
-      const secret = env.TURNSTILE_SECRET_KEY || '1x0000000000000000000000000000000AA';
+      const secret = env.TURNSTILE_SECRET_KEY || '0x4AAAAAAGZIht6dN8dmjflfmxTQpccfvk0';
       const formData = new URLSearchParams();
       formData.append('secret', secret);
       formData.append('response', token);
